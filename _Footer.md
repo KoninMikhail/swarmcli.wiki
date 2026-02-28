@@ -1,0 +1,1 @@
+[SwarmCLI](https://github.com/KoninMikhail/swarmcli) · [Report Issue](https://github.com/KoninMikhail/swarmcli/issues) · [Contributing](https://github.com/KoninMikhail/swarmcli/blob/main/CONTRIBUTING.md) · MIT License
