@@ -31,7 +31,7 @@ See [[Deploy-Flow]] for the full stage-by-stage breakdown.
 
 | Flag | Description |
 |------|-------------|
-| `--profile <name>` | Server profile |
+| `--profile <name>` | Override default profile (optional) |
 | `--service <name>` | Deploy specific service |
 | `--branch <name>` | Branch for previous `--service` |
 | `--commit <sha>` | Commit for previous `--service` (requires `--branch`) |
@@ -67,7 +67,9 @@ swarmcli deploy my-app \
   --service worker
 ```
 
-### Specific Profile
+### Override Profile
+
+By default, SwarmCLI uses the profile saved via `swarmcli use`. Use `--profile` only to override it for a single command:
 
 ```bash
 swarmcli deploy my-app --profile server-prod
@@ -132,6 +134,8 @@ swarmcli apply                   # Deploy changed stacks
 
 ## Deploy from CI/CD
 
+> The default profile is already set on the server via `swarmcli use`. You do **not** need `--profile` unless you deploy to multiple servers from one runner.
+
 ### GitHub Actions
 
 ```yaml
@@ -144,7 +148,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: swarmcli deploy my-app --profile server-dev
+      - run: swarmcli deploy my-app
 ```
 
 ### GitLab CI
@@ -154,7 +158,6 @@ deploy:
   stage: deploy
   script:
     - swarmcli deploy my-app
-        --profile server-$CI_ENVIRONMENT_NAME
         --service api --branch $CI_COMMIT_BRANCH
 ```
 

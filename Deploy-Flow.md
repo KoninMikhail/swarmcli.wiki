@@ -100,7 +100,7 @@ Hook runs on success, history saved to `.deploy/history.jsonl`, lock released.
 
 | Flag | Description |
 |------|-------------|
-| `--profile <name>` | Server profile |
+| `--profile <name>` | Override default profile (optional) |
 | `--service <name>` | Deploy specific service |
 | `--branch <name>` | Branch for previous `--service` |
 | `--commit <sha>` | Commit for previous `--service` |

@@ -2,6 +2,8 @@
 
 SwarmCLI works with GitLab CI, GitHub Actions, and any shell-based runner. One CLI call replaces pages of pipeline config.
 
+> **Note:** The default profile is already configured on the server via `swarmcli use <profile>` during installation. You do **not** need `--profile` in CI/CD commands unless you deploy to multiple servers from a single runner. See [Multi-server pipelines](#multi-server-pipelines) below.
+
 ## GitHub Actions
 
 ```yaml
@@ -15,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: swarmcli deploy my-app --profile server-dev
+      - run: swarmcli deploy my-app
 ```
 
 ## GitLab CI
@@ -29,10 +31,9 @@ stages:
 deploy:
   stage: deploy
   script:
-    - swarmcli deploy "$STACK_NAME" --profile "$PROFILE"
+    - swarmcli deploy "$STACK_NAME"
   variables:
     STACK_NAME: "my-app"
-    PROFILE: "server-dev"
   when: manual
 ```
 
@@ -93,7 +94,7 @@ Rules:
 ```yaml
 deploy:
   script:
-    - swarmcli deploy "$STACK_NAME" --profile "$PROFILE"
+    - swarmcli deploy "$STACK_NAME"
   when: manual
 ```
 
@@ -102,13 +103,13 @@ deploy:
 ```yaml
 deploy:dev:
   script:
-    - swarmcli deploy "$STACK_NAME" --profile server-dev --branch "$CI_COMMIT_REF_NAME"
+    - swarmcli deploy "$STACK_NAME" --branch "$CI_COMMIT_REF_NAME"
   rules:
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
 deploy:prod:
   script:
-    - swarmcli deploy "$STACK_NAME" --profile server-prod
+    - swarmcli deploy "$STACK_NAME"
   when: manual
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
@@ -119,6 +120,31 @@ deploy:prod:
 ```yaml
 deploy:staging:
   script:
+    - swarmcli deploy "$STACK_NAME"
+  rules:
+    - if: $CI_COMMIT_BRANCH =~ /^release\//
+
+deploy:prod:
+  script:
+    - swarmcli deploy "$STACK_NAME"
+  when: manual
+  rules:
+    - if: $CI_COMMIT_TAG
+```
+
+### Multi-server Pipelines
+
+If the CI runner deploys to **multiple servers**, use `--profile` to specify the target:
+
+```yaml
+deploy:dev:
+  script:
+    - swarmcli deploy "$STACK_NAME" --profile server-dev --branch "$CI_COMMIT_REF_NAME"
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+
+deploy:staging:
+  script:
     - swarmcli deploy "$STACK_NAME" --profile server-staging
   rules:
     - if: $CI_COMMIT_BRANCH =~ /^release\//
@@ -127,8 +153,6 @@ deploy:prod:
   script:
     - swarmcli deploy "$STACK_NAME" --profile server-prod
   when: manual
-  rules:
-    - if: $CI_COMMIT_TAG
 ```
 
 ## Required CI/CD Variables

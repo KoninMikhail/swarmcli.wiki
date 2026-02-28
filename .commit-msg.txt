@@ -1,0 +1,6 @@
+docs: clarify --profile flag as optional override in CI/CD and reference pages
+
+Removed unnecessary --profile from basic CI/CD examples, updated flag
+descriptions, added "Multi-server Pipelines" section for cases where
+--profile is genuinely needed. Default profile is already configured
+via `swarmcli use` during installation.
