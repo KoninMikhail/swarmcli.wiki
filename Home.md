@@ -58,12 +58,24 @@ SwarmCLI exists to make all of this a single command.
 ## Quick Start
 
 ```bash
+# Install
 git clone https://github.com/KoninMikhail/swarmcli.git /opt/swarmcli && cd /opt/swarmcli
 ./install.sh
 
+# Create your first profile from the example
+cp -r examples/profiles/example-server profiles/my-server
+
+# Select the profile
 swarmcli use my-server
+
+# Deploy a stack
 swarmcli deploy core-backend
+
+# Check status
 swarmcli ps core-backend
+
+# Something wrong? Rollback instantly
+swarmcli rollback core-backend
 ```
 
 → See [[Quick-Start]] for the full walkthrough.
@@ -83,8 +95,13 @@ swarmcli ps core-backend
 - [[Deploy-Flow]] — what happens on deploy
 
 ### Guides
+- [[Create-Profile]] — create a server profile
+- [[Create-Stack]] — create an application stack
+- [[Deployment-Guide]] — deploy, monitor, manage
+- [[Rollback]] — revert to previous version
 - [[Secrets-Management]] — secure secret handling
 - [[Jinja2-Templating]] — template-based stack configs
+- [[Resource-Management]] — CPU/Memory management
 - [[CI-CD-Integration]] — GitLab CI / GitHub Actions
 
 ### Reference
@@ -94,6 +111,10 @@ swarmcli ps core-backend
 
 ### Operations
 - [[Troubleshooting]] — common issues and solutions
+
+### Developer Documentation
+
+For architecture details, ADRs, and internals — see [docs/](https://github.com/KoninMikhail/swarmcli/tree/main/docs) in the main repository.
 
 ## SwarmCLI vs Alternatives
 
@@ -106,6 +127,7 @@ swarmcli ps core-backend
 | Secrets management | Built-in | Manual | GUI | Built-in |
 | Jinja2 templating | Built-in | No | No | Helm templates |
 | Learning curve | Low | Low | Medium | High |
+| Setup complexity | Minimal | Minimal | Medium | High |
 
 ## Project Info
 

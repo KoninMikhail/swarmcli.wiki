@@ -11,10 +11,21 @@ cd ~/swarmcli
 ```
 
 The installer will:
-- Check dependencies (Git, jq, Docker, Python, Jinja2, PyYAML)
+- Check dependencies (Git, jq, Docker, Python, Jinja2, PyYAML) — can install Python packages if missing
 - Create `.swarmcli.yaml` (Git token, secrets path)
 - Set up CLI: symlink in `~/.local/bin` or alias in shell rc
-- Show profiles and ask to set default
+- Show profiles and ask to set default (if profiles exist)
+
+**If no profiles exist** — create one after install:
+
+```bash
+swarmcli create
+# Select: Profile (server configuration)
+# Follow prompts, then:
+swarmcli use <profile-name>
+```
+
+See [[Create-Profile]] for the full guide.
 
 **Options:**
 

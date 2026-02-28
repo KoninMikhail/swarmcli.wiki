@@ -2,6 +2,35 @@
 
 Deploy a test application in 5 minutes.
 
+## Prerequisites
+
+SwarmCLI requires `.swarmcli.yaml` and an active profile to function. The easiest way to set this up is via `install.sh`:
+
+```bash
+git clone https://github.com/KoninMikhail/swarmcli.git /opt/swarmcli
+cd /opt/swarmcli
+./install.sh
+```
+
+The installer creates `.swarmcli.yaml` (git token, secrets path, locks), sets up the `swarmcli` command, and optionally selects a default profile.
+
+> Without `.swarmcli.yaml` the CLI will not start. See [[Installation]] for manual setup if you prefer not to use the script.
+
+After installation, ensure you have a profile and it's selected:
+
+```bash
+# Create a profile if none exist
+swarmcli create
+# Select: Profile (server configuration)
+
+# Set as default
+swarmcli use <profile-name>
+
+# Verify
+swarmcli system health
+swarmcli profile ls
+```
+
 ## What We'll Do
 
 1. Create a simple stack with Nginx
@@ -155,7 +184,9 @@ swarmcli down hello-world
 
 ## Next Steps
 
-### Deploy Your Own Service
+### Create Your Own Stack
+
+See [[Create-Stack]] for the full guide on creating stacks with your own services.
 
 ```yaml
 # services.yaml

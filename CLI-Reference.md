@@ -21,13 +21,61 @@ swarmcli [global-flags] <command> [subcommand] [args] [flags]
 
 ## System Commands
 
+### system version / health / update
+
 ```bash
 swarmcli system version          # Show CLI version
-swarmcli system health           # Check dependencies
-swarmcli system update [branch]  # Update SwarmCLI from git
-swarmcli system config get <key> # Get config value
-swarmcli system config set <key> <value>  # Set config value
+swarmcli system health           # Check all dependencies
+swarmcli system update [branch]  # Update SwarmCLI from git (default: main)
 ```
+
+### system config — manage `.swarmcli.yaml`
+
+`.swarmcli.yaml` is the instance-level config (git tokens, secrets path, locks, default profile). Without it the CLI will not start.
+
+```bash
+swarmcli system config list              # Show current configuration
+swarmcli system config get <key>         # Get value by dot-path
+swarmcli system config set <key> <value> # Set value by dot-path
+swarmcli system config edit              # Open in $EDITOR
+swarmcli system config path              # Show config file path
+swarmcli system config init              # Create config with defaults
+swarmcli system config reset             # Reset to defaults (backup created)
+```
+
+**Common keys:**
+
+| Key | Description | Example |
+|-----|-------------|---------|
+| `state.default_profile` | Default profile | `server-dev` |
+| `paths.secrets` | Secrets directory | `.secrets` |
+| `paths.locks` | Locks directory | `.locks` |
+| `git.auth.http_token` | Git HTTPS token | `glpat-xxx` |
+| `git.auth.http_user` | Git username (optional) | `deploy-token` |
+| `operations.timeout` | General timeout (sec) | `900` |
+| `operations.lock_timeout` | Lock timeout (sec) | `3600` |
+| `operations.log_format` | Log format | `text` or `json` |
+
+**Examples:**
+
+```bash
+# Set git token
+swarmcli system config set git.auth.http_token "glpat-xxxxxxxxxxxx"
+
+# Check current profile
+swarmcli system config get state.default_profile
+
+# Set secrets path
+swarmcli system config set paths.secrets "/opt/secrets"
+
+# View full config
+swarmcli system config list
+
+# Reset if config is corrupted
+swarmcli system config reset
+```
+
+> `install.sh` creates this file interactively. To create it manually: `swarmcli system config init`.
 
 ## Profile Commands
 

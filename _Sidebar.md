@@ -15,8 +15,13 @@
 - [[Deploy-Flow]]
 
 ### Guides
+- [[Create-Profile]]
+- [[Create-Stack]]
+- [[Deployment-Guide]]
+- [[Rollback]]
 - [[Secrets-Management]]
 - [[Jinja2-Templating]]
+- [[Resource-Management]]
 - [[CI-CD-Integration]]
 
 ### Reference
